@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${APP_VERSION:-local}
+    image: ${APP_IMAGE:-wechat-article-exporter}:${APP_VERSION:-local}
+    container_name: ${APP_CONTAINER_NAME:-wechat-article-exporter}
+    restart: unless-stopped
+    ports:
+      - '${APP_PORT:-3000}:3000'
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NITRO_KV_DRIVER: fs
+      NITRO_KV_BASE: /app/.data/kv
+      NUXT_DEBUG_MP_REQUEST: ${NUXT_DEBUG_MP_REQUEST:-false}
+      NUXT_AGGRID_LICENSE: ${NUXT_AGGRID_LICENSE:-}
+      DEBUG_KEY: ${DEBUG_KEY:-}
+      NUXT_SENTRY_DSN: ${NUXT_SENTRY_DSN:-}
+      NUXT_SENTRY_ORG: ${NUXT_SENTRY_ORG:-}
+      NUXT_SENTRY_PROJECT: ${NUXT_SENTRY_PROJECT:-}
+      NUXT_SENTRY_AUTH_TOKEN: ${NUXT_SENTRY_AUTH_TOKEN:-}
+      NUXT_UMAMI_ID: ${NUXT_UMAMI_ID:-}
+      NUXT_UMAMI_HOST: ${NUXT_UMAMI_HOST:-}
+      NUXT_WECHAT_ABOUT_BIZ_WX_HEADER: ${NUXT_WECHAT_ABOUT_BIZ_WX_HEADER:-}
+      NUXT_WECHAT_ABOUT_BIZ_UIN: ${NUXT_WECHAT_ABOUT_BIZ_UIN:-}
+      NUXT_WECHAT_ABOUT_BIZ_KEY: ${NUXT_WECHAT_ABOUT_BIZ_KEY:-}
+    volumes:
+      - ${APP_DATA_DIR:-./.data/kv}:/app/.data/kv
